@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Text Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+        button {
+            background: green;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+
+<p>URK24CS9040</p>
+
+<h1>Dynamic Text Generator</h1>
+<p>Enter your text and customize its appearance.</p>
+
+<label>Enter Your Text:</label>
+<textarea id="text" rows="4"></textarea>
+
+<label>Font Size:</label>
+<select id="size">
+    <option value="16px">Small</option>
+    <option value="22px">Medium</option>
+    <option value="28px">Large</option>
+    <option value="36px">Extra Large</option>
+</select>
+
+<label>Text Color:</label>
+<input type="text" id="color" value="blue">
+
+<label>Background Color:</label>
+<input type="text" id="bg" value="yellow">
+
+<button onclick="generate()">Generate</button>
+
+<div id="output"></div>
+
+<script>
+function generate() {
+    let output = document.getElementById("output");
+    output.textContent = document.getElementById("text").value;
+    output.style.fontSize = document.getElementById("size").value;
+    output.style.color = document.getElementById("color").value;
+    output.style.backgroundColor = document.getElementById("bg").value;
+}
+</script>
+
+</body>
+</html>
+
